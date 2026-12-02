@@ -3,8 +3,8 @@
 Antigravity CLI (agy) Custom Statusline Script
 ---------------------------------------------
 첫째 줄: 컨텍스트 사용량 게이지/비율/토큰 및 현재 모델 (model)
-둘째 줄: 서드파티 (3p) 5hr, weekly 사용량 게이지 및 초기화 잔여 시간
-셋째 줄: 제미나이 (gemini) 5hr, weekly 사용량 게이지 및 초기화 잔여 시간
+둘째 줄: 제미나이 (gemini) 5hr, weekly 사용량 게이지 및 초기화 잔여 시간
+셋째 줄: 서드파티 (3p) 5hr, weekly 사용량 게이지 및 초기화 잔여 시간
 
 agy가 stdin으로 넘기는 JSON의 quota는 키가 "3p-5h", "gemini-weekly" 같은 형태이고
 값은 remaining_fraction(남은 비율, 0~1)이라서 사용량은 (1 - remaining) * 100 으로 계산한다.
@@ -196,13 +196,13 @@ def render():
 
     quota = as_dict(payload.get("quota"))
 
-    # 2행: 서드파티
-    left2 = f"{format_tag('[3rd-Party]', MAGENTA)} {format_quota_slot('5h', quota.get('3p-5h'))}"
-    right2 = format_quota_slot("Wk", quota.get("3p-weekly"))
+    # 2행: 제미나이
+    left2 = f"{format_tag('[Gemini]', BLUE)} {format_quota_slot('5h', quota.get('gemini-5h'))}"
+    right2 = format_quota_slot("Wk", quota.get("gemini-weekly"))
 
-    # 3행: 제미나이
-    left3 = f"{format_tag('[Gemini]', BLUE)} {format_quota_slot('5h', quota.get('gemini-5h'))}"
-    right3 = format_quota_slot("Wk", quota.get("gemini-weekly"))
+    # 3행: 서드파티
+    left3 = f"{format_tag('[3rd-Party]', MAGENTA)} {format_quota_slot('5h', quota.get('3p-5h'))}"
+    right3 = format_quota_slot("Wk", quota.get("3p-weekly"))
 
     rows = [(left1, right1), (left2, right2), (left3, right3)]
     col_width = max(visible_len(left) for left, _ in rows)

@@ -35,7 +35,7 @@ dotfiles/
 │   ├── config.mac.json   # macOS 전용 오버라이드
 │   ├── config.wsl.json   # WSL/Linux 전용 오버라이드
 │   ├── config.win.json   # Windows 전용 오버라이드 (python3 -> python)
-│   ├── statusline.py     # 상태바 스크립트 (컨텍스트 및 모델 / 서드파티 / Gemini 사용량)
+│   ├── statusline.py     # 상태바 스크립트 (컨텍스트 및 모델 / Gemini / 서드파티 사용량)
 │   └── rules.md          # Antigravity 전역 룰
 └── vim/                  # Vim & IdeaVim 통합 설정
     ├── install.sh        # macOS/WSL 심볼릭 링크 자동 생성
@@ -172,13 +172,13 @@ Vim 표준 디렉터리 구조를 준수하며, 파일타입별 지연 로딩(La
 
 ```text
 [Context]      █░░░░░  12.4% (124.0k/1.0M)  │  Gemini 4 Neon (High)
-[3rd-Party] 5h ░░░░░░   0.0%                │  Wk ██████  98.4% (4d 18h)
 [Gemini]    5h ░░░░░░   3.4% (4h 0m)        │  Wk ░░░░░░   5.1% (4d 20h)
+[3rd-Party] 5h ░░░░░░   0.0%                │  Wk ██████  98.4% (4d 18h)
 ```
 
 - **1행**: 현재 컨텍스트 사용량 게이지 / 비율 / 토큰(`사용량/전체`) 및 활성화된 모델명
-- **2행**: 서드파티 모델의 5시간(`5h`) 및 주간(`Wk`) 사용량 게이지와 초기화 잔여 시간
-- **3행**: Gemini의 5시간(`5h`) 및 주간(`Wk`) 사용량 게이지와 초기화 잔여 시간
+- **2행**: Gemini의 5시간(`5h`) 및 주간(`Wk`) 사용량 게이지와 초기화 잔여 시간
+- **3행**: 서드파티 모델의 5시간(`5h`) 및 주간(`Wk`) 사용량 게이지와 초기화 잔여 시간
 
 ---
 
