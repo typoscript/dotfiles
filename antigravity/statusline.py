@@ -4,7 +4,7 @@ Antigravity CLI (agy) Custom Statusline Script
 ---------------------------------------------
 첫째 줄: 컨텍스트 사용량 (context_window) 및 현재 모델 (model)
 둘째 줄: 서드파티 (3p) 5hr, weekly 사용량
-셋째 줄: 제미나이 (gemini) 5hr, weekly 사용량 및 Argon 주간 사용량
+셋째 줄: 제미나이 (gemini) 5hr, weekly 사용량
 
 agy가 stdin으로 넘기는 JSON의 quota는 키가 "3p-5h", "gemini-weekly" 같은 형태이고
 값은 remaining_fraction(남은 비율, 0~1)이라서 사용량은 (1 - remaining) * 100 으로 계산한다.
@@ -157,15 +157,13 @@ def render():
         f"{format_label('Weekly', q_3p_w)} {format_used(q_3p_w)}"
     )
 
-    # 3행: 제미나이 + 아르곤
+    # 3행: 제미나이
     q_gem_5h = quota.get("gemini-5h")
     q_gem_w = quota.get("gemini-weekly")
-    q_argon_w = quota.get("gemini-argon-wtu-weekly")
     line3 = (
         f"{BLUE}{BOLD}[Gemini]{RESET} "
         f"{format_label('5hr', q_gem_5h)} {format_used(q_gem_5h)}  |  "
-        f"{format_label('Weekly', q_gem_w)} {format_used(q_gem_w)}  |  "
-        f"{YELLOW}{BOLD}[Argon]{RESET} {format_label('Weekly', q_argon_w)} {format_used(q_argon_w)}"
+        f"{format_label('Weekly', q_gem_w)} {format_used(q_gem_w)}"
     )
 
     sys.stdout.write(f"{line1}\n{line2}\n{line3}\n")
