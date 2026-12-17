@@ -27,8 +27,8 @@ link_file "$DIR/aliases.sh" "$HOME/.aliases"
 if [ "$OS" = "macOS" ]; then
     # macOS: zsh가 기본 셸
     link_file "$DIR/.zshrc" "$HOME/.zshrc"
-elif [ "$OS" = "WSL" ] || [ "$OS" = "Linux" ]; then
-    # WSL / Linux: bash가 기본 셸
+elif [ "$OS" = "WSL" ] || [ "$OS" = "Linux" ] || [ "$OS" = "Windows" ]; then
+    # WSL / Linux / Git Bash(Windows): bash가 기본 셸
     link_file "$DIR/.bashrc" "$HOME/.bashrc"
     
     # zsh 설정도 존재할 경우 함께 링크 (zsh를 설치해 쓰는 사용자 고려)

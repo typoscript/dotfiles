@@ -48,7 +48,7 @@ dotfiles/
         ├── ui.vim        # 하이라이트 및 상태바 (highlights, statusline 통합)
         ├── functions.vim # 유틸리티 함수 및 커스텀 커맨드 (:Vrc 등)
         ├── autocmds.vim  # augroup 기반 전역 이벤트
-        ├── autoload/     # 필요 시 로딩되는 공용 함수 (pairs.vim: smart Enter, tagcomplete.vim: 태그 자동 닫기)
+        ├── autoload/     # 필요 시 로딩되는 공용 함수 (clipboard.vim: 클립보드, pairs.vim: smart Enter, tagcomplete.vim: 태그 자동 닫기)
         ├── ftplugin/     # 언어별 지연 로딩 (HTML, React, Java 등)
         ├── plugin/       # 커스텀 유틸리티 플러그인들
         └── snippets/     # 코드 스켈레톤 템플릿 파일들
@@ -97,6 +97,8 @@ install.bat
 :: 또는 PowerShell에서 실행 시:
 :: powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
+
+> 💡 Windows에서 관리자 권한·개발자 모드가 꺼져 있으면 심볼릭 링크 대신 파일 복사로 설치됩니다. 이 경우 추후 `git pull` 후 `install.bat`을 한 번 더 실행하면 변경 사항이 안전하게 반영됩니다.
 
 ---
 

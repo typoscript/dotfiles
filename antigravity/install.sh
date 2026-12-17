@@ -42,12 +42,26 @@ fi
 #    - 기존 settings.json 이나 config 가 깨진 JSON 이면 아무것도 쓰지 않고 실패
 SETTINGS_TARGET="$TARGET_DIR/settings.json"
 
-PYTHON_BIN="python3"
-if ! command -v python3 >/dev/null 2>&1 && command -v python >/dev/null 2>&1; then
+PYTHON_BIN=""
+if command -v python3 >/dev/null 2>&1; then
+    PYTHON_BIN="python3"
+elif command -v python >/dev/null 2>&1; then
     PYTHON_BIN="python"
+else
+    echo "❌ Python is required to merge settings.json (python3 or python not found)." >&2
+    exit 1
 fi
 
-"$PYTHON_BIN" "$DIR/merge_settings.py" --base "$BASE_FILE" --override "$OVERRIDE_FILE" --target "$SETTINGS_TARGET" --home "${HOME:-$USERPROFILE}"
+MERGE_HOME="${HOME:-$USERPROFILE}"
+if [ "$OS" = "Windows" ]; then
+    if [ -n "$USERPROFILE" ]; then
+        MERGE_HOME="$USERPROFILE"
+    elif command -v cygpath >/dev/null 2>&1; then
+        MERGE_HOME="$(cygpath -m "$HOME")"
+    fi
+fi
+
+"$PYTHON_BIN" "$DIR/merge_settings.py" --base "$BASE_FILE" --override "$OVERRIDE_FILE" --target "$SETTINGS_TARGET" --home "$MERGE_HOME"
 
 # 4. rules.md 전역 룰 연결 (기존 파일은 비파괴 백업)
 if [ -f "$DIR/rules.md" ]; then

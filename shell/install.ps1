@@ -3,18 +3,14 @@
 $Dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $UserHome = $env:USERPROFILE
 $ConfigShellDir = Join-Path $UserHome ".config\shell"
+. (Join-Path $Dir "..\lib\common.ps1")
 
 Write-Host "🚀 [Shell Setup] Initializing Windows installation..." -ForegroundColor Cyan
 
-if (-not (Test-Path $ConfigShellDir)) {
-    New-Item -ItemType Directory -Path $ConfigShellDir -Force | Out-Null
-}
-
-# 1. PowerShell 별칭 복사 및 $PROFILE 등록
+# 1. PowerShell 별칭 링크/복사 (기존 파일은 비파괴 백업) 및 $PROFILE 등록
 $AliasesPs1Src = Join-Path $Dir "aliases.ps1"
 $AliasesPs1Dest = Join-Path $ConfigShellDir "aliases.ps1"
-Copy-Item -Path $AliasesPs1Src -Destination $AliasesPs1Dest -Force
-Write-Host "📦 Copied aliases.ps1 -> $AliasesPs1Dest" -ForegroundColor Green
+Install-Link $AliasesPs1Src $AliasesPs1Dest
 
 # PowerShell 프로필에 소싱 추가
 # Windows PowerShell 5.1 과 PowerShell 7(pwsh) 은 프로필 경로가 다르므로 둘 다 등록
@@ -55,11 +51,10 @@ if ($Policy -in @('Restricted', 'AllSigned')) {
     Write-Host "   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned" -ForegroundColor Yellow
 }
 
-# 2. Windows CMD doskey 매크로 복사 및 자동 실행(AutoRun) 등록
+# 2. Windows CMD doskey 매크로 링크/복사 (기존 파일은 비파괴 백업) 및 자동 실행(AutoRun) 등록
 $MacrosSrc = Join-Path $Dir "macros.doskey"
 $MacrosDest = Join-Path $ConfigShellDir "macros.doskey"
-Copy-Item -Path $MacrosSrc -Destination $MacrosDest -Force
-Write-Host "📦 Copied macros.doskey -> $MacrosDest" -ForegroundColor Green
+Install-Link $MacrosSrc $MacrosDest
 
 try {
     $AutoRunCmd = "doskey /macrofile=`"$MacrosDest`""

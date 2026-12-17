@@ -71,9 +71,9 @@ cnoreabbrev <expr> vp  (getcmdtype() ==# ':' && getcmdline() =~# '\<vp$') ? '~/.
 " Code Snippets (snippets.vim) - Portable relative path
 " ******************************************************
 let s:snip_dir = expand('<sfile>:p:h') . '/snippets'
-execute 'nnoremap snp.html :r ' . s:snip_dir . '/skeleton.html<CR>'
-execute 'nnoremap snp.java :r ' . s:snip_dir . '/skeleton.java<CR>'
-execute 'nnoremap snp.rfc  :r ' . s:snip_dir . '/skeleton-react.js<CR>'
+execute 'nnoremap snp.html :r ' . fnameescape(s:snip_dir . '/skeleton.html') . '<CR>'
+execute 'nnoremap snp.java :r ' . fnameescape(s:snip_dir . '/skeleton.java') . '<CR>'
+execute 'nnoremap snp.rfc  :r ' . fnameescape(s:snip_dir . '/skeleton-react.js') . '<CR>'
 
 " ******************************************************
 " Brackets and Quotes Surrounding

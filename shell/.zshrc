@@ -14,6 +14,18 @@ fi
 # Prepend custom binary directories to system PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+# Node Version Manager (설치되어 있을 때만)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+# History Configuration (Linux 등 /etc/zshrc 에 기본값이 없는 환경 대비)
+HISTFILE="${HISTFILE:-$HOME/.zsh_history}"
+HISTSIZE=10000
+SAVEHIST=20000
+setopt APPEND_HISTORY
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+
 
 
 # ==============================================================================
@@ -47,7 +59,7 @@ zstyle ':vcs_info:git:*' formats 'on %b'
 setopt PROMPT_SUBST
 
 # Left prompt: <username><current_working_directory> >
-PROMPT='%n%~% > '
+PROMPT='%n%~ > '
 
 # Right prompt: Display active git branch name
 RPROMPT=\$vcs_info_msg_0_

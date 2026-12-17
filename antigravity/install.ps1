@@ -18,7 +18,30 @@ $BaseFile = Join-Path $Dir "config.json"
 $OverrideFile = Join-Path $Dir "config.win.json"
 $MergeScript = Join-Path $Dir "merge_settings.py"
 
-python $MergeScript --base $BaseFile --override $OverrideFile --target $SettingsTarget --home $UserHome
+function Resolve-Python {
+    foreach ($candidate in @(
+        @{ Exe = "python";  Args = @() },
+        @{ Exe = "py";      Args = @("-3") },
+        @{ Exe = "python3"; Args = @() }
+    )) {
+        if (Get-Command $candidate.Exe -ErrorAction SilentlyContinue) {
+            try {
+                $prevEap = $ErrorActionPreference
+                $ErrorActionPreference = "Continue"
+                & $candidate.Exe @($candidate.Args + @("--version")) *> $null
+                $code = $LASTEXITCODE
+                $ErrorActionPreference = $prevEap
+                if ($code -eq 0) { return $candidate }
+            } catch {
+                $ErrorActionPreference = $prevEap
+            }
+        }
+    }
+    throw "Python 3 is required to merge settings.json (install Python and ensure 'python' or 'py' is in PATH)."
+}
+
+$Py = Resolve-Python
+& $Py.Exe @($Py.Args + @($MergeScript, "--base", $BaseFile, "--override", $OverrideFile, "--target", $SettingsTarget, "--home", $UserHome))
 if ($LASTEXITCODE -ne 0) {
     throw "merge_settings.py failed (exit code $LASTEXITCODE). settings.json was not modified."
 }
